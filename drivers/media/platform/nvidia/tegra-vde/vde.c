@@ -34,9 +34,9 @@ static bool disable_iommu;
 module_param(disable_iommu, bool, 0400);
 MODULE_PARM_DESC(disable_iommu, "Bypass VDE IOMMU and use contiguous DMA");
 
-static bool tegra124_enable = true;
+static bool tegra124_enable;
 module_param(tegra124_enable, bool, 0400);
-MODULE_PARM_DESC(tegra124_enable, "Enable the decoder on Tegra124 (default: true)");
+MODULE_PARM_DESC(tegra124_enable, "Enable experimental Tegra124 block-linear compatibility output");
 
 void tegra_vde_writel(struct tegra_vde *vde, u32 value,
 		      void __iomem *base, u32 offset)
@@ -356,7 +356,7 @@ static int tegra_vde_probe(struct platform_device *pdev)
 	vde->soc = of_device_get_match_data(&pdev->dev);
 	if (vde->soc->supports_block_linear && !tegra124_enable)
 		return dev_err_probe(dev, -EOPNOTSUPP,
-				     "disabled by tegra_vde.tegra124_enable=0\n");
+				     "T124 candidate requires tegra_vde.tegra124_enable=1\n");
 	vde->dev = dev;
 
 	vde->pmc = devm_tegra_pmc_get(dev);
