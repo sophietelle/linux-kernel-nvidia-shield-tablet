@@ -404,10 +404,6 @@ CONFIG_WQ_POWER_EFFICIENT_DEFAULT=y
 # Turn branches that almost never change into nops, patched at run time.
 CONFIG_JUMP_LABEL=y
 
-# LTO
-CONFIG_LTO_CLANG=y
-CONFIG_LTO_CLANG_FULL=y
-
 # Staging
 CONFIG_STAGING=y
 
