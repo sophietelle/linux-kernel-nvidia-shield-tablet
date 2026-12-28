@@ -401,6 +401,9 @@ CONFIG_HIBERNATION=y
 # Let idle CPUs sleep: run the work that isn't tied to a CPU on any of them.
 CONFIG_WQ_POWER_EFFICIENT_DEFAULT=y
 
+# Turn branches that almost never change into nops, patched at run time.
+CONFIG_JUMP_LABEL=y
+
 # LTO
 CONFIG_LTO_CLANG=y
 CONFIG_LTO_CLANG_FULL=y
